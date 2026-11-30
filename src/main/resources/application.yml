@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: flashqueue
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flashqueue
+    username: flash
+    password: flash123
+  jpa:
+    hibernate:
+      ddl-auto: update      # auto-creates tables from entities; fine for learning
+    show-sql: true          # prints SQL so you can see what JPA does
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:PASTE_A_NEW_THROWAWAY_BASE64_KEY_HERE}
+    expiration-ms: 3600000      # 1 hour
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
