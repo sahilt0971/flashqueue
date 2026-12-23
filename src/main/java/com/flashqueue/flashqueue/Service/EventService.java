@@ -14,6 +14,7 @@ import com.flashqueue.flashqueue.repository.SeatRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.flashqueue.flashqueue.Dto.UpdateEventRequest;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,6 +54,17 @@ public class EventService {
         seatRepository.saveAll(seats);
         publisher.publishEvent(EventSavedEvent.from(event));
 
+        return EventResponse.from(event);
+    }
+
+    @Transactional
+    public EventResponse updateEvent(Long id, UpdateEventRequest req) {
+        if (eventRepository.updateDetails(id, req.name(), req.venue(), req.eventTime(),
+                req.price(), req.category(), req.city()) == 0) {
+            throw new ResourceNotFoundException("Event not found: " + id);
+        }
+        Event event = findEventOrThrow(id);
+        publisher.publishEvent(EventSavedEvent.from(event));
         return EventResponse.from(event);
     }
 
