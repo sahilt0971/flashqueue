@@ -26,7 +26,7 @@ public class BookingController {
     @ResponseStatus(HttpStatus.CREATED)
     public BookingResponse book(@AuthenticationPrincipal UserDetails user,
                                 @Valid @RequestBody BookingRequest request) {
-        return bookingService.book(user.getUsername(), request);
+        return bookingService.bookPessimistic(user.getUsername(), request);
     }
 
     @GetMapping("/mine")
