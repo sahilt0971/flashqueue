@@ -11,11 +11,13 @@ public record EventResponse(
         LocalDateTime eventTime,
         BigDecimal price,
         int totalSeats,
-        int availableSeats
+        int availableSeats,
+        String category,
+        String city
 ) {
-    // static factory: converts an entity into a response
     public static EventResponse from(Event e) {
         return new EventResponse(e.getId(), e.getName(), e.getVenue(),
-                e.getEventTime(), e.getPrice(), e.getTotalSeats(), e.getAvailableSeats());
+                e.getEventTime(), e.getPrice(), e.getTotalSeats(), e.getAvailableSeats(),
+                e.getCategory(), e.getCity());
     }
 }

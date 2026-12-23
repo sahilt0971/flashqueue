@@ -22,5 +22,14 @@ public record CreateEventRequest(
 
         @Min(value = 1, message = "must have at least 1 seat")
         @Max(value = 10000, message = "max 10000 seats")
-        int totalSeats
-) {}
+        int totalSeats,
+
+        String category,
+
+        String city
+) {
+        public CreateEventRequest(String name, String venue, LocalDateTime eventTime,
+                                  BigDecimal price, int totalSeats) {
+                this(name, venue, eventTime, price, totalSeats, null, null);
+        }
+}

@@ -31,6 +31,8 @@ public class EventService {
                 .venue(req.venue())
                 .eventTime(req.eventTime())
                 .price(req.price())
+                .category(req.category())
+                .city(req.city())
                 .totalSeats(req.totalSeats())
                 .availableSeats(req.totalSeats())
                 .build();

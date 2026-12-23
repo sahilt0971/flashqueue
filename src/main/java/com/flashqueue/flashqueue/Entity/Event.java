@@ -24,6 +24,10 @@ public class Event {
     @Column(nullable = false)
     private String venue;
 
+    private String category;
+
+    private String city;
+
     @Column(name = "event_time", nullable = false)
     private LocalDateTime eventTime;
 
