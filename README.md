@@ -35,6 +35,21 @@ FlashQueue first reproduces the classic **overselling race condition** (many use
 - **One-command database setup** with Docker Compose
 
 ---
+## Semantic event search
+
+Search events in natural language. Events are embedded with Spring AI (all-MiniLM-L6-v2, runs locally, no API key) and stored in pgvector with an HNSW index and cosine distance.
+
+**Setup:** run `docker compose up -d`, then start the app. The first start downloads the model, so it needs internet once.
+
+```bash
+curl "http://localhost:8080/api/events/search?q=live%20concert&maxPrice=2000"
+```
+
+- Returns up to 10 events, most similar first.
+- Events have optional `category` and `city` fields.
+- Admins can edit and re-index an event with `PUT /api/events/{id}`.
+- Events created before this feature aren't searchable until updated.
+- `./mvnw test` mocks the vector store but still needs PostgreSQL.
 
 ## Tech stack
 
