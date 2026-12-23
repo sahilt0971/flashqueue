@@ -1,5 +1,7 @@
 package com.flashqueue.flashqueue;
 
+import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import com.flashqueue.flashqueue.Dto.BookingRequest;
 import com.flashqueue.flashqueue.Dto.CreateEventRequest;
 import com.flashqueue.flashqueue.Dto.EventResponse;
@@ -30,6 +32,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 class OversellTest {
 
+    @MockitoBean VectorStore vectorStore;
     @Autowired BookingService bookingService;
     @Autowired EventService eventService;
     @Autowired UserRepository userRepository;
