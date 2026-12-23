@@ -1,5 +1,7 @@
 package com.flashqueue.flashqueue.Service;
 
+import com.flashqueue.flashqueue.Search.EventSavedEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import com.flashqueue.flashqueue.Dto.CreateEventRequest;
 import com.flashqueue.flashqueue.Dto.EventResponse;
 import com.flashqueue.flashqueue.Dto.SeatResponse;
@@ -23,6 +25,7 @@ public class EventService {
     // Dependency Injection: Spring supplies these via the generated constructor
     private final EventRepository eventRepository;
     private final SeatRepository seatRepository;
+    private final ApplicationEventPublisher publisher;
 
     @Transactional      // everything inside succeeds together or rolls back together
     public EventResponse createEvent(CreateEventRequest req) {
@@ -48,6 +51,7 @@ public class EventService {
                     .build());
         }
         seatRepository.saveAll(seats);
+        publisher.publishEvent(EventSavedEvent.from(event));
 
         return EventResponse.from(event);
     }
